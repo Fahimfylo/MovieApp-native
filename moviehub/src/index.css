@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
+    --font-body: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+    
+    /* Dark theme tokens (Default) */
+    --color-bg: #0B0E14;
+    --color-surface: #131722;
+    --color-surface-elevated: #1B202D;
+    --color-text-primary: #F5F3EE;
+    --color-text-secondary: #8B92A5;
+    --color-border: #262B3A;
+    --color-accent: #E8B34D;
+    --color-danger: #E8604C;
+    --color-success: #5FBF8A;
+    --color-warning: #E0A63E;
+  }
+
+  .theme-light {
+    --color-bg: #FAF9F6;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #F3F1EA;
+    --color-text-primary: #14161C;
+    --color-text-secondary: #5C6272;
+    --color-border: #E5E2D9;
+    --color-accent: #C4872A;
+    --color-danger: #D14A3A;
+    --color-success: #3F9C6B;
+    --color-warning: #B8791F;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Custom Film Sprocket Pattern */
+.sprocket-pattern {
+  background-image: radial-gradient(circle, rgba(139, 146, 165, 0.25) 2px, transparent 2.5px);
+  background-size: 16px 12px;
+}
+
+/* Hide scrollbar for clean horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Shimmer animation for skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite ease-in-out;
+}
+
+.theme-light .animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.09) 50%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite ease-in-out;
+}

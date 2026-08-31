@@ -1,0 +1,6 @@
+{
+  "name": "MovieHub",
+  "description": "A boutique movie discovery and synchronized watch-party application with late-night cinema aesthetics, bento layouts, and interactive playback sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
